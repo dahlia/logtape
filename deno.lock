@@ -22,12 +22,12 @@
     "npm:@dotenvx/dotenvx@^1.44.2": "1.44.2_picomatch@4.0.2",
     "npm:@graphql-hive/logger@^1.1.0": "1.1.0_pino@10.3.1",
     "npm:@opentelemetry/api-logs@0.219": "0.219.0",
-    "npm:@opentelemetry/api@1.9": "1.9.1",
+    "npm:@opentelemetry/api@^1.9.0": "1.9.1",
     "npm:@opentelemetry/exporter-logs-otlp-grpc@0.219": "0.219.0_@opentelemetry+api@1.9.1",
     "npm:@opentelemetry/exporter-logs-otlp-http@0.219": "0.219.0_@opentelemetry+api@1.9.1",
     "npm:@opentelemetry/exporter-logs-otlp-proto@0.219": "0.219.0_@opentelemetry+api@1.9.1",
     "npm:@opentelemetry/otlp-exporter-base@0.219": "0.219.0_@opentelemetry+api@1.9.1",
-    "npm:@opentelemetry/resources@2.8": "2.8.0_@opentelemetry+api@1.9.1",
+    "npm:@opentelemetry/resources@^2.8.0": "2.8.0_@opentelemetry+api@1.9.1",
     "npm:@opentelemetry/sdk-logs@0.219": "0.219.0_@opentelemetry+api@1.9.1",
     "npm:@opentelemetry/semantic-conventions@^1.38.0": "1.38.0",
     "npm:@sentry/core@^11.4.0": "11.4.0",
@@ -76,7 +76,7 @@
     "npm:tsdown@0.12.7": "0.12.7_typescript@5.9.3",
     "npm:tsdown@~0.12.7": "0.12.7_typescript@5.9.3",
     "npm:typescript@^5.8.3": "5.9.3",
-    "npm:vitest@^4.1.6": "4.1.9_@opentelemetry+api@1.9.0_@types+node@24.0.7_vite@8.1.2",
+    "npm:vitest@^4.1.6": "4.1.9_@opentelemetry+api@1.9.1_@types+node@24.0.7",
     "npm:winston-transport@^4.9.0": "4.9.0",
     "npm:winston@^3.17.0": "3.19.0",
     "npm:winston@^3.19.0": "3.19.0"
@@ -5116,7 +5116,7 @@
       ],
       "bin": true
     },
-    "vitest@4.1.9_@opentelemetry+api@1.9.0_@types+node@24.0.7_vite@8.1.2": {
+    "vitest@4.1.9_@opentelemetry+api@1.9.1_@types+node@24.0.7": {
       "integrity": "sha512-nE3/LEyc0z87uHYLZebqCUOaJr2hdtuPp7BQ4BosVFnfltxgAvMG08NyrSGlPpOUWvR27c5flSmYFTNr78L9GQ==",
       "dependencies": [
         "@opentelemetry/api",
@@ -5267,12 +5267,12 @@
       "jsr:@std/semver@^1.0.5",
       "jsr:@std/testing@~0.222.1",
       "npm:@opentelemetry/api-logs@0.219",
-      "npm:@opentelemetry/api@1.9",
+      "npm:@opentelemetry/api@^1.9.0",
       "npm:@opentelemetry/exporter-logs-otlp-grpc@0.219",
       "npm:@opentelemetry/exporter-logs-otlp-http@0.219",
       "npm:@opentelemetry/exporter-logs-otlp-proto@0.219",
       "npm:@opentelemetry/otlp-exporter-base@0.219",
-      "npm:@opentelemetry/resources@2.8",
+      "npm:@opentelemetry/resources@^2.8.0",
       "npm:@opentelemetry/sdk-logs@0.219",
       "npm:@opentelemetry/semantic-conventions@^1.38.0",
       "npm:@types/express@^5.0.6",
