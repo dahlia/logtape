@@ -26,6 +26,10 @@ yarn add @logtape/sentry
 bun add @logtape/sentry
 ~~~~
 
+~~~~ sh [vlt]
+vlt install @logtape/sentry
+~~~~
+
 :::
 
 > [!NOTE]

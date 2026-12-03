@@ -28,6 +28,10 @@ yarn add @logtape/file
 bun add @logtape/file
 ~~~~
 
+~~~~ sh [vlt]
+vlt install @logtape/file
+~~~~
+
 :::
 
 The package provides two main file sink implementations:
@@ -183,6 +187,10 @@ yarn add @logtape/file
 
 ~~~~ sh [Bun]
 bun add @logtape/file
+~~~~
+
+~~~~ sh [vlt]
+vlt install @logtape/file
 ~~~~
 
 :::

@@ -358,7 +358,12 @@ export default defineConfig({
   },
   vite: {
     plugins: [
-      groupIconVitePlugin(),
+      groupIconVitePlugin({
+        customIcon: {
+          // Not a built-in icon; recoloured for dark mode in custom.css.
+          vlt: "vscode-icons:file-type-light-vlt",
+        },
+      }),
       llmstxt(),
     ],
   },

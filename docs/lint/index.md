@@ -56,6 +56,10 @@ yarn add --dev @logtape/lint
 bun add --dev @logtape/lint
 ~~~~
 
+~~~~ sh [vlt]
+vlt install --save-dev @logtape/lint
+~~~~
+
 :::
 
 

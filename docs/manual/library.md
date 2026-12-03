@@ -124,6 +124,10 @@ yarn add @logtape/testing
 bun add @logtape/testing
 ~~~~
 
+~~~~ bash [vlt]
+vlt install @logtape/testing
+~~~~
+
 :::
 
 ~~~~ typescript twoslash

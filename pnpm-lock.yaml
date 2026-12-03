@@ -1642,8 +1642,8 @@ packages:
   '@iconify-json/simple-icons@1.2.86':
     resolution: {integrity: sha512-t3jck5qPQuK1qy+bRn9eCoDQhIB7XSazKz1Fjp8hcan3XOAsTI5Mq/s3F0ekOKSvMQqkVORYK6ns6o6T9f5EMA==}
 
-  '@iconify-json/vscode-icons@1.2.23':
-    resolution: {integrity: sha512-gFTcKecKra2/b5SbGDgHGI/l8CuikHyBPmqGlK+YCmS8AK72dtDQbUekdoACsju/3TYS37QvdPoOQwnyx2LdYg==}
+  '@iconify-json/vscode-icons@1.2.103':
+    resolution: {integrity: sha512-cHwde4FYyudr1jxVsHAoPYn+wn9WF51ocQSumU62evHEmTi6X+4VV6dqbVGUY+b8DZCBAB11+6X1esJkmlv3Iw==}
 
   '@iconify/types@2.0.0':
     resolution: {integrity: sha512-+wluvCrRhXrhyOmRDJ3q8mux9JkKy5SJ/v8ol2tu4FVjyYvtEzkc/3pK15ET6RKg4b4w4BmTk1+gsCUhf21Ykg==}
@@ -6626,7 +6626,7 @@ snapshots:
     dependencies:
       '@iconify/types': 2.0.0
 
-  '@iconify-json/vscode-icons@1.2.23':
+  '@iconify-json/vscode-icons@1.2.103':
     dependencies:
       '@iconify/types': 2.0.0
 
@@ -10978,7 +10978,7 @@ snapshots:
   vitepress-plugin-group-icons@1.6.0(markdown-it@14.1.0)(vite@7.3.5(@types/node@22.15.31)(jiti@2.4.2)):
     dependencies:
       '@iconify-json/logos': 1.2.4
-      '@iconify-json/vscode-icons': 1.2.23
+      '@iconify-json/vscode-icons': 1.2.103
       '@iconify/utils': 2.3.0
       markdown-it: 14.1.0
       vite: 7.3.5(@types/node@22.15.31)(jiti@2.4.2)

@@ -29,6 +29,10 @@ yarn add @logtape/windows-eventlog
 bun add @logtape/windows-eventlog
 ~~~~
 
+~~~~ sh [vlt]
+vlt install @logtape/windows-eventlog
+~~~~
+
 :::
 
 > [!NOTE]

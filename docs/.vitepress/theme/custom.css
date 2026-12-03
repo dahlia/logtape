@@ -176,6 +176,15 @@ samp {
   background-color: var(--vp-c-brand-1);
 }
 
+/*
+ * The vlt code-group icon is monochrome, so paint it with the tab's text
+ * colour (via a mask) to keep it visible in both light and dark mode.
+ */
+.vp-code-group [data-title="vlt"]::before {
+  background: currentColor;
+  mask: var(--icon) no-repeat center / contain;
+}
+
 /* ── Footnotes & definition lists (preserved from before) ───────────── */
 
 hr.footnotes-sep {

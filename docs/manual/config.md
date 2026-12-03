@@ -754,6 +754,10 @@ yarn add @logtape/config
 bun add @logtape/config
 ~~~~
 
+~~~~ sh [vlt]
+vlt install @logtape/config
+~~~~
+
 :::
 
 ### Basic usage

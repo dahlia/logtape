@@ -83,6 +83,10 @@ yarn add @logtape/adaptor-bunyan
 bun add @logtape/adaptor-bunyan
 ~~~~
 
+~~~~ sh [vlt]
+vlt install @logtape/adaptor-bunyan
+~~~~
+
 :::
 
 [Bunyan]: https://github.com/trentm/node-bunyan
@@ -205,6 +209,10 @@ yarn add @logtape/adaptor-pino
 bun add @logtape/adaptor-pino
 ~~~~
 
+~~~~ sh [vlt]
+vlt install @logtape/adaptor-pino
+~~~~
+
 :::
 
 [Pino]: https://getpino.io/
@@ -309,6 +317,10 @@ yarn add @logtape/adaptor-log4js
 
 ~~~~ sh [Bun]
 bun add @logtape/adaptor-log4js
+~~~~
+
+~~~~ sh [vlt]
+vlt install @logtape/adaptor-log4js
 ~~~~
 
 :::
@@ -494,6 +506,10 @@ yarn add @logtape/adaptor-winston
 
 ~~~~ sh [Bun]
 bun add @logtape/adaptor-winston
+~~~~
+
+~~~~ sh [vlt]
+vlt install @logtape/adaptor-winston
 ~~~~
 
 :::

@@ -63,6 +63,11 @@ skills and symlinks them into the appropriate agent directories.
     bun add -D skills-npm
     ~~~~
 
+
+    ~~~~ bash [vlt]
+    vlt install -D skills-npm
+    ~~~~
+
     :::
 
 2.  Add a `prepare` script to your *package.json*:
