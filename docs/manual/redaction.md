@@ -51,6 +51,10 @@ yarn add @logtape/redaction
 bun add @logtape/redaction
 ~~~~
 
+~~~~ bash [vlt]
+vlt install @logtape/redaction
+~~~~
+
 :::
 
 

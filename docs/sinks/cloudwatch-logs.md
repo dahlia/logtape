@@ -29,6 +29,10 @@ yarn add @logtape/cloudwatch-logs
 bun add @logtape/cloudwatch-logs
 ~~~~
 
+~~~~ sh [vlt]
+vlt install @logtape/cloudwatch-logs
+~~~~
+
 :::
 
 The quickest way to get started is to use the `getCloudWatchLogsSink()`

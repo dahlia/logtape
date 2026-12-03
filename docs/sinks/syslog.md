@@ -28,6 +28,10 @@ yarn add @logtape/syslog
 bun add @logtape/syslog
 ~~~~
 
+~~~~ sh [vlt]
+vlt install @logtape/syslog
+~~~~
+
 :::
 
 The quickest way to get started is to use the `getSyslogSink()` function

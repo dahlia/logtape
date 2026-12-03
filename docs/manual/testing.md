@@ -87,6 +87,10 @@ yarn add @logtape/testing
 bun add @logtape/testing
 ~~~~
 
+~~~~ bash [vlt]
+vlt install @logtape/testing
+~~~~
+
 :::
 
 ~~~~ typescript twoslash
@@ -618,6 +622,10 @@ yarn add @logtape/testing-node
 bun add @logtape/testing-node
 ~~~~
 
+~~~~ bash [vlt]
+vlt install @logtape/testing-node
+~~~~
+
 :::
 
 [*@logtape/testing-node*]: https://jsr.io/@logtape/testing-node
@@ -790,6 +798,10 @@ bun add @logtape/testing-vitest
 
 ~~~~ bash [Deno]
 deno add jsr:@logtape/testing-vitest npm:vitest
+~~~~
+
+~~~~ bash [vlt]
+vlt install @logtape/testing-vitest
 ~~~~
 
 :::

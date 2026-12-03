@@ -26,6 +26,10 @@ yarn add @logtape/logtape
 bun add @logtape/logtape
 ~~~~
 
+~~~~ sh [vlt]
+vlt install @logtape/logtape
+~~~~
+
 :::
 
 > [!NOTE]
@@ -51,6 +55,10 @@ yarn add @logtape/logtape@dev
 
 ~~~~ sh [Bun]
 bun add @logtape/logtape@dev
+~~~~
+
+~~~~ sh [vlt]
+vlt install @logtape/logtape@dev
 ~~~~
 
 :::

@@ -27,6 +27,10 @@ yarn add @logtape/otel
 bun add @logtape/otel
 ~~~~
 
+~~~~ sh [vlt]
+vlt install @logtape/otel
+~~~~
+
 :::
 
 The quickest way to get started is to use the `getOpenTelemetrySink()` function:

@@ -133,6 +133,10 @@ yarn add @logtape/pretty
 bun add @logtape/pretty
 ~~~~
 
+~~~~ sh [vlt]
+vlt install @logtape/pretty
+~~~~
+
 :::
 
 The package provides a pre-configured `prettyFormatter` for immediate use:

@@ -38,6 +38,10 @@ yarn add @logtape/drizzle-orm
 bun add @logtape/drizzle-orm
 ~~~~
 
+~~~~ sh [vlt]
+vlt install @logtape/drizzle-orm
+~~~~
+
 :::
 
 Here's an example of using LogTape with Drizzle ORM:
@@ -147,6 +151,10 @@ yarn add @logtape/express
 
 ~~~~ sh [Bun]
 bun add @logtape/express
+~~~~
+
+~~~~ sh [vlt]
+vlt install @logtape/express
 ~~~~
 
 :::
@@ -366,6 +374,10 @@ yarn add @logtape/elysia
 
 ~~~~ sh [Bun]
 bun add @logtape/elysia
+~~~~
+
+~~~~ sh [vlt]
+vlt install @logtape/elysia
 ~~~~
 
 :::
@@ -672,6 +684,10 @@ yarn add @logtape/hono
 bun add @logtape/hono
 ~~~~
 
+~~~~ sh [vlt]
+vlt install @logtape/hono
+~~~~
+
 :::
 
 Here's an example of using LogTape with Hono:
@@ -917,6 +933,10 @@ yarn add @logtape/fastify
 bun add @logtape/fastify
 ~~~~
 
+~~~~ sh [vlt]
+vlt install @logtape/fastify
+~~~~
+
 :::
 
 Here's an example of using LogTape with Fastify:
@@ -1037,6 +1057,10 @@ yarn add @logtape/graphql-yoga
 bun add @logtape/graphql-yoga
 ~~~~
 
+~~~~ sh [vlt]
+vlt install @logtape/graphql-yoga
+~~~~
+
 :::
 
 Here's an example of using LogTape with GraphQL Yoga:
@@ -1132,6 +1156,10 @@ yarn add @logtape/koa
 
 ~~~~ sh [Bun]
 bun add @logtape/koa
+~~~~
+
+~~~~ sh [vlt]
+vlt install @logtape/koa
 ~~~~
 
 :::

@@ -8,6 +8,7 @@ const tabs = [
   { id: "pnpm", label: "pnpm", cmd: "pnpm add @logtape/logtape" },
   { id: "bun", label: "Bun", cmd: "bun add @logtape/logtape" },
   { id: "yarn", label: "Yarn", cmd: "yarn add @logtape/logtape" },
+  { id: "vlt", label: "vlt", cmd: "vlt install @logtape/logtape" },
 ];
 
 const active = ref(0);
