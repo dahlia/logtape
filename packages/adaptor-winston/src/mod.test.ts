@@ -534,15 +534,42 @@ test("getWinstonSink(): properties take precedence over defaultMeta", () => {
   });
   const sink = getWinstonSink(logger);
 
+  // The percent signs below are not format tokens:
+  for (const message of ["Started", "50% complete", "GET /%a9"]) {
+    buffer.logs.length = 0; // Clear buffer
+    sink({
+      category: [],
+      level: "info",
+      message: [message],
+      properties: { service: "api" },
+      rawMessage: message,
+      timestamp: Date.now(),
+    });
+    assert.strictEqual(buffer.logs.length, 1);
+    assert.strictEqual(buffer.logs[0].message, message);
+    assert.strictEqual(buffer.logs[0].service, "api");
+    assert.strictEqual(buffer.logs[0].region, "eu");
+  }
+});
+
+test("getWinstonSink(): defaultMeta with format tokens", () => {
+  const buffer = new BufferTransport({});
+  const logger = winston.createLogger({
+    defaultMeta: { service: "default" },
+    transports: [buffer],
+  });
+  const sink = getWinstonSink(logger);
+
   sink({
     category: [],
     level: "info",
-    message: ["Started"],
-    properties: { service: "api" },
-    rawMessage: "Started",
+    message: ["Progress %d%%"],
+    properties: { service: "api", requestId: "r1" },
+    rawMessage: "Progress %d%%",
     timestamp: Date.now(),
   });
   assert.strictEqual(buffer.logs.length, 1);
-  assert.strictEqual(buffer.logs[0].service, "api");
-  assert.strictEqual(buffer.logs[0].region, "eu");
+  assert.strictEqual(buffer.logs[0].requestId, "r1");
+  // Winston lets defaultMeta override the fields of a single object:
+  assert.strictEqual(buffer.logs[0].service, "default");
 });

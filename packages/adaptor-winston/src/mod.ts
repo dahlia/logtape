@@ -207,6 +207,9 @@ const DEFAULT_LEVELS_MAP: Readonly<Record<LogLevel, keyof Logger>> = {
 // the triple-beam package.
 const splatSymbol = Symbol.for("splat");
 
+// The same pattern winston uses to detect format tokens.
+const formatTokenPattern = /%[scdjifoO%]/;
+
 /**
  * Renames the `message` property, if any, so that winston neither appends it
  * to the log message nor overwrites it.
@@ -349,7 +352,7 @@ export function getWinstonSink(
         : ` ${joinedCategory}`;
     }
     const properties = separateMessageProperty(record.properties);
-    if (message.includes("%")) {
+    if (formatTokenPattern.test(message)) {
       // Winston treats the second argument as an interpolation value, rather
       // than metadata, if the message has format tokens such as %d or %%.
       // Pass a single object instead; the empty splat keeps the splat() format

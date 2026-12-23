@@ -429,7 +429,9 @@ await configure({
 
 Structured properties are forwarded as winston metadata.  Since winston reserves
 the `message` field for the log message itself, a property named `message` is
-forwarded as `_message`.
+forwarded as `_message`.  If a message contains winston format tokens such as
+`%d` or `%%`, winston's `defaultMeta` takes precedence over properties with
+the same names.
 
 ### Using the `install()` function
 
