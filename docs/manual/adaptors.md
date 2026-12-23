@@ -427,6 +427,10 @@ await configure({
 });
 ~~~~
 
+Structured properties are forwarded as winston metadata.  Since winston reserves
+the `message` field for the log message itself, a property named `message` is
+forwarded as `_message`.
+
 ### Using the `install()` function
 
 The `install()` function provides a convenient middle ground between automatic

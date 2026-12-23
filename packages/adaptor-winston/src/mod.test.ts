@@ -417,3 +417,132 @@ test("getWinstonSink(): complex category with custom options", () => {
     "User logged in successfully [myapp/api/auth/login]",
   );
 });
+
+test("getWinstonSink(): messages containing format tokens", () => {
+  for (const format of [winston.format.json(), winston.format.splat()]) {
+    const buffer = new BufferTransport({});
+    const logger = winston.createLogger({ format, transports: [buffer] });
+    const sink = getWinstonSink(logger);
+
+    for (
+      const message of [
+        "Progress %d%%",
+        "100%%",
+        "GET https://example.com/%c3%a9",
+      ]
+    ) {
+      buffer.logs.length = 0; // Clear buffer
+      const properties = { requestId: "r1", level: "custom", splat: ["x"] };
+      sink({
+        category: [],
+        level: "info",
+        message: [message],
+        properties,
+        rawMessage: message,
+        timestamp: Date.now(),
+      });
+      assert.strictEqual(buffer.logs.length, 1);
+      assert.strictEqual(buffer.logs[0].level, "info");
+      assert.strictEqual(buffer.logs[0].message, message);
+      assert.strictEqual(buffer.logs[0].requestId, "r1");
+      assert.deepStrictEqual(buffer.logs[0].splat, ["x"]);
+      // The record's properties are shared with other sinks:
+      assert.deepStrictEqual(properties, {
+        requestId: "r1",
+        level: "custom",
+        splat: ["x"],
+      });
+    }
+  }
+});
+
+test("getWinstonSink(): format tokens in interpolated values", () => {
+  const buffer = new BufferTransport({});
+  const logger = winston.createLogger({
+    transports: [buffer],
+  });
+  const sink = getWinstonSink(logger, { valueFormatter: String });
+
+  sink({
+    category: [],
+    level: "info",
+    message: ["GET ", "/%c3%a9", ""],
+    properties: { path: "/%c3%a9" },
+    rawMessage: "GET {path}",
+    timestamp: Date.now(),
+  });
+  assert.strictEqual(buffer.logs.length, 1);
+  assert.strictEqual(buffer.logs[0].message, "GET /%c3%a9");
+  assert.strictEqual(buffer.logs[0].path, "/%c3%a9");
+});
+
+test("getWinstonSink(): message property is kept separately", () => {
+  const buffer = new BufferTransport({});
+  const logger = winston.createLogger({
+    transports: [buffer],
+  });
+  const sink = getWinstonSink(logger);
+
+  for (const message of ["Download failed", "Download failed at 50%d", ""]) {
+    buffer.logs.length = 0; // Clear buffer
+    const properties = { message: "upstream timeout", requestId: "r3" };
+    sink({
+      category: [],
+      level: "info",
+      message: [message],
+      properties,
+      rawMessage: message,
+      timestamp: Date.now(),
+    });
+    assert.strictEqual(buffer.logs.length, 1);
+    assert.strictEqual(buffer.logs[0].message, message);
+    assert.strictEqual(buffer.logs[0]._message, "upstream timeout");
+    assert.strictEqual(buffer.logs[0].requestId, "r3");
+    assert.deepStrictEqual(properties, {
+      message: "upstream timeout",
+      requestId: "r3",
+    });
+  }
+});
+
+test("getWinstonSink(): message property does not replace _message", () => {
+  const buffer = new BufferTransport({});
+  const logger = winston.createLogger({
+    transports: [buffer],
+  });
+  const sink = getWinstonSink(logger);
+
+  sink({
+    category: [],
+    level: "info",
+    message: ["Download failed"],
+    properties: { message: "upstream timeout", _message: "original" },
+    rawMessage: "Download failed",
+    timestamp: Date.now(),
+  });
+  assert.strictEqual(buffer.logs.length, 1);
+  assert.strictEqual(buffer.logs[0].message, "Download failed");
+  assert.strictEqual(buffer.logs[0]._message, "original");
+  assert.strictEqual(buffer.logs[0].__message, "upstream timeout");
+});
+
+test("getWinstonSink(): properties take precedence over defaultMeta", () => {
+  const buffer = new BufferTransport({});
+  const logger = winston.createLogger({
+    defaultMeta: { service: "default", region: "eu" },
+    transports: [buffer],
+  });
+  const sink = getWinstonSink(logger);
+
+  sink({
+    category: [],
+    level: "info",
+    message: ["Started"],
+    properties: { service: "api" },
+    rawMessage: "Started",
+    timestamp: Date.now(),
+  });
+  assert.strictEqual(buffer.logs.length, 1);
+  assert.strictEqual(buffer.logs[0].service, "api");
+  assert.strictEqual(buffer.logs[0].region, "eu");
+});

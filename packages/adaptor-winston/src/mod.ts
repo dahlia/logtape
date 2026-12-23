@@ -203,12 +203,33 @@ const DEFAULT_LEVELS_MAP: Readonly<Record<LogLevel, keyof Logger>> = {
   "fatal": "error",
 };
 
+// The symbol winston uses for interpolation values, i.e., `SPLAT` from
+// the triple-beam package.
+const splatSymbol = Symbol.for("splat");
+
+/**
+ * Renames the `message` property, if any, so that winston neither appends it
+ * to the log message nor overwrites it.
+ */
+function separateMessageProperty(
+  properties: Record<string, unknown>,
+): Record<string, unknown> {
+  if (!("message" in properties)) return properties;
+  const { message, ...rest } = properties;
+  let key = "_message";
+  while (key in rest) key = `_${key}`;
+  return { ...rest, [key]: message };
+}
+
 /**
  * Creates a LogTape sink that forwards log records to a winston logger.
  *
  * This function creates a sink function that can be used with LogTape's
  * configuration system. The sink will format LogTape log records and
  * forward them to the provided winston logger instance.
+ *
+ * Since winston reserves the `message` field for the log message itself,
+ * a `message` property of a log record is forwarded as `_message`.
  *
  * @example Basic usage
  * ```typescript
@@ -327,7 +348,16 @@ export function getWinstonSink(
         ? ` / ${joinedCategory}`
         : ` ${joinedCategory}`;
     }
-    logger[level](message, record.properties);
+    const properties = separateMessageProperty(record.properties);
+    if (message.includes("%")) {
+      // Winston treats the second argument as an interpolation value, rather
+      // than metadata, if the message has format tokens such as %d or %%.
+      // Pass a single object instead; the empty splat keeps the splat() format
+      // from interpolating the message, which LogTape has already rendered.
+      logger[level]({ ...properties, message, [splatSymbol]: [] });
+    } else {
+      logger[level](message, properties);
+    }
   };
 }
 

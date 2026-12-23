@@ -8,6 +8,15 @@ Version 2.0.31
 
 To be released.
 
+### @logtape/adaptor-winston
+
+ -  Fixed a bug where `getWinstonSink()` dropped structured properties when
+    the log message contained winston format tokens such as `%d` or `%%`.
+    It also no longer appends the value of a `message` property to the log
+    message, but forwards it as `_message` instead.  [[#289]]
+
+[#289]: https://github.com/dahlia/logtape/issues/289
+
 
 Version 2.0.30
 --------------
